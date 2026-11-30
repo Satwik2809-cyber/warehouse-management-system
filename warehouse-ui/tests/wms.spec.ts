@@ -54,6 +54,20 @@ test.describe("AegisWMS Full-Stack End-to-End Suite", () => {
     await page.getByRole("button", { name: /create account/i }).click();
 
     await expect(page.getByRole("cell", { name: newUsername, exact: true }).first()).toBeVisible();
+
+    // Verify remaining pages load cleanly without errors
+    await page.getByRole("link", { name: "Inventory" }).click();
+    await expect(page.getByText("Pallet Inventory Registry")).toBeVisible();
+
+    await page.getByRole("link", { name: "Shuttle Operations" }).click();
+    await expect(page.getByText("Shuttle Operations Console")).toBeVisible();
+
+    await page.getByRole("link", { name: "Activity History" }).click();
+    await expect(page.getByText("Warehouse Activity History")).toBeVisible();
+
+    await page.getByRole("link", { name: "Settings" }).click();
+    await expect(page.getByText("Settings & Session")).toBeVisible();
+
     expect(consoleErrors).toEqual([]);
     await logout(page);
   });
