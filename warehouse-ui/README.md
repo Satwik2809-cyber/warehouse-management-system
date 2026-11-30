@@ -40,9 +40,10 @@ Neon Serverless PostgreSQL
 - [Historical Occupancy Analytics](docs/screenshots/analytics.png)
 
 ## Repository Links & Documentation
-- **Local Standalone Repositories**: `warehouse-ui/` and `warehouse-api/` ([Backend README](../warehouse-api/README.md))
-- **Combined Deployment Repository**: `warehouse-management-system/`
-- **Design & AI Docs**: [DESIGN.md](DESIGN.md) · [AI_USAGE.md](AI_USAGE.md)
+- **Design Document**: [DESIGN.md](./DESIGN.md)
+- **AI Usage Disclosure**: [AI_USAGE.md](./AI_USAGE.md)
+- **API Setup Instructions (Backend README)**: [../warehouse-api/README.md](../warehouse-api/README.md)
+- **Public GitHub Repository**: [Satwik2809-cyber/warehouse-management-system](https://github.com/Satwik2809-cyber/warehouse-management-system)
 
 ## Supported Runtime Versions
 - Node.js `v24.21.0` (compatible with Node 18+ / 20+ / 22+ LTS)
