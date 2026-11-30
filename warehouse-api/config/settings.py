@@ -9,10 +9,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-def _split_csv(value: str, default: list[str]) -> list[str]:
+def _split_csv(value: str, default: list[str], strip_trailing_slash: bool = False) -> list[str]:
     if not value:
         return default
-    return [item.strip() for item in value.split(",") if item.strip()]
+    items = [item.strip() for item in value.split(",") if item.strip()]
+    if strip_trailing_slash:
+        items = [item.rstrip("/") for item in items]
+    return items
 
 
 SECRET_KEY = os.getenv(
@@ -123,12 +126,14 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 CORS_ALLOWED_ORIGINS = _split_csv(
     os.getenv("CORS_ALLOWED_ORIGINS", ""),
     ["http://localhost:5173", "http://127.0.0.1:5173"],
+    strip_trailing_slash=True,
 )
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = _split_csv(
     os.getenv("CSRF_TRUSTED_ORIGINS", ""),
     ["http://localhost:5173", "http://127.0.0.1:5173"],
+    strip_trailing_slash=True,
 )
 
 REST_FRAMEWORK = {
